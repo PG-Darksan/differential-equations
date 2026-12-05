@@ -71,8 +71,8 @@
 
     function applyTheme(theme) {
       html.setAttribute("data-theme", theme);
-      if (iconMoon) iconMoon.hidden = theme === "dark";
-      if (iconSun) iconSun.hidden = theme !== "dark";
+      if (iconMoon) iconMoon.toggleAttribute("hidden", theme === "dark");
+      if (iconSun) iconSun.toggleAttribute("hidden", theme !== "dark");
       try {
         window.localStorage.setItem(THEME_STORAGE, theme);
       } catch (_) {}
