@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>微分方程式アトラス — 1階ODEから振動・ラプラス変換・相平面・カオス・PDEまで直感と数式で学ぶ</title>
+  <meta
+    name="description"
+    content="方向場・変数分離・積分因子・2階線形振動と共振・ラプラス変換・連立ODEとトレース-行列式分類・非線形力学系とローレンツカオス・数値解法RK4・熱方程式と波動方程式まで、全12章と5つの動く実験室・クイズ20問・用語辞典48語で体系的に学べる微分方程式学習サイト。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="微分方程式アトラス — Differential Equations Atlas" />
+  <meta
+    property="og:description"
+    content="全12章の体系的カリキュラム、方向場＆RK4比較・減衰共振・相平面＆トレース-行列式図・ローレンツカオス・熱/波動PDEの5つの動く実験室、実戦クイズ20問＆用語辞典48語で微分方程式を網羅。"
+  />
+  <meta property="og:url" content="https://pg-darksan.github.io/differential-equations/" />
+  <link rel="canonical" href="https://pg-darksan.github.io/differential-equations/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Fonts: Shippori Mincho (Editorial Display), Noto Sans JP (Body), JetBrains Mono (Math/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- KaTeX for publication-grade mathematical formulas -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./ode-engine.js"></script>
+  <script defer src="./data.js"></script>
+  <script defer src="./labs.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="微分方程式アトラス トップへ">
+        <img class="brand-mark" src="./favicon.svg" width="34" height="34" alt="" />
+        <span class="brand-text">
+          <span class="brand-title">微分方程式アトラス</span>
+          <span class="brand-sub">Differential Equations Atlas</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="#curriculum">全12章カリキュラム</a>
+        <a class="nav-link" href="#labs">動く実験室</a>
+        <a class="nav-link" href="#reference">解法・変換表</a>
+        <a class="nav-link" href="#quiz-glossary">クイズ・辞典</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-visitor-chip" id="header-visitor-chip" title="サイト累計来客数">
+          <svg class="vc-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span class="vc-label">来客</span>
+          <span class="vc-value mono" id="header-visitor-count">...</span>
+        </div>
+
+        <button type="button" class="icon-btn" id="open-search-btn" aria-label="サイト内を検索">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="kbd-hint">/</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="カラーテーマを切替">
+          <svg id="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="メニューを開く" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">COMPREHENSIVE DIFFERENTIAL EQUATIONS ATLAS</p>
+          <h1 class="hero-title">変化の法則から、<br />未来の軌道を描く。</h1>
+          <p class="hero-lead">
+            方向場の幾何学的直感と変数分離・積分因子から、2階線形振動と共振・ラプラス変換・連立ODEとトレース-行列式図・リミットサイクルとローレンツカオス・4次ルンゲ-クッタ法（RK4）、そして熱方程式・波動方程式の偏微分方程式（PDE）まで。数式と動く実験室で一気通貫に体系化しました。
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#curriculum">第1章から体系的に学ぶ</a>
+            <a class="btn btn-secondary" href="#labs">動く実験室を触ってみる</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <span class="hero-metric-num">12章</span>
+              <span class="hero-metric-label">1階ODE〜カオス・PDE</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-num">5ラボ</span>
+              <span class="hero-metric-label">リアルタイム数値実験室</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-num">20問</span>
+              <span class="hero-metric-label">解説付き実戦演習クイズ</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-num">48語</span>
+              <span class="hero-metric-label">検索できる公式・用語辞典</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Interactive Hero Stage -->
+        <div class="hero-stage-card" aria-label="リアルタイム相平面ベクトル場デモ">
+          <div class="hero-stage-head">
+            <span class="hero-stage-title">LIVE VECTOR FLOW</span>
+            <span class="hero-stage-formula" id="hero-stage-formula">θ' = ω, ω' = -sin(θ) - 0.22ω</span>
+          </div>
+          <div class="hero-canvas-wrap">
+            <canvas id="hero-canvas"></canvas>
+            <span class="hero-canvas-hint">クリックで初期値を追加</span>
+          </div>
+          <div class="hero-stage-bar">
+            <div class="hero-preset-group" role="group" aria-label="力学系プリセット">
+              <button type="button" class="preset-pill is-active" data-hero-preset="pendulum">減衰振り子</button>
+              <button type="button" class="preset-pill" data-hero-preset="vanderpol">リミットサイクル</button>
+              <button type="button" class="preset-pill" data-hero-preset="lotka">捕食-被食系</button>
+              <button type="button" class="preset-pill" data-hero-preset="saddle">鞍点流</button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-xs" id="hero-clear-btn">軌道を消去</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: 12-Chapter Curriculum -->
+    <section class="section" id="curriculum">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">STRUCTURED CURRICULUM · 4 STAGES</p>
+            <h2 class="section-title">全12章カリキュラム</h2>
+            <p class="section-sub">
+              高校微積の延長にある変数分離から、大学の物理・工学・制御・数値解析・PDEまでを4ステージに整理。各章には直感解説・公式・ステップ例題・つまずき注意点を収録しています。
+            </p>
+          </div>
+          <div class="progress-card" aria-label="学習進捗">
+            <span class="progress-label">学習進捗</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="curriculum-progress-fill"></div>
+            </div>
+            <span class="progress-value" id="curriculum-progress-val">0 / 12 章</span>
+          </div>
+        </div>
+
+        <div class="stage-tabs" role="tablist" aria-label="学習ステージ絞り込み">
+          <button type="button" class="stage-tab is-active" data-stage-filter="all">全12章</button>
+          <button type="button" class="stage-tab" data-stage-filter="1">Stage I · 1階ODEと幾何 (1–3)</button>
+          <button type="button" class="stage-tab" data-stage-filter="2">Stage II · 2階振動とラプラス (4–6)</button>
+          <button type="button" class="stage-tab" data-stage-filter="3">Stage III · 相平面・非線形・カオス (7–9)</button>
+          <button type="button" class="stage-tab" data-stage-filter="4">Stage IV · 数値解法・特殊関数・PDE (10–12)</button>
+        </div>
+
+        <div class="chapter-grid" id="chapter-grid"></div>
+
+        <!-- Detailed Chapter Study Sheet -->
+        <article class="chapter-reader" id="chapter-reader" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- Sponsor Banner 1: HisatorNotebook (PR) -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-banner">
+          <div class="sponsor-logo-wrap">
+            <img class="sponsor-logo" src="./assets/hisator-logo.png" width="68" height="68" alt="HisatorNotebook 公式アイコン" decoding="async" />
+            <span class="sponsor-pr-badge">PR · 広告</span>
+          </div>
+          <div>
+            <p class="sponsor-eyebrow">ALL-IN-ONE AI WORKSPACE · Windows / Android</p>
+            <h2 class="sponsor-title">微分方程式の解法マップ・PDF教科書・講義動画・資格対策を、1つのアプリに。</h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、階層マインドマップ・ノート・PDF直接ペン書き込み・広告なしの集中動画学習・3大AI連携（ChatGPT / Gemini / Claude）と317資格試験対策を統合したオールインワン・ワークスペース。微積・物理・制御工学の公式体系化や大学院入試・研究ノートの整理に最適です。
+            </p>
+            <ul class="sponsor-features">
+              <li>階層マインドマップ ＆ 全体図ミニマップ</li>
+              <li>PDF直接書き込み / Office / Markdown</li>
+              <li>広告なし集中動画プレイヤー</li>
+              <li>3大AI ＆ 317資格試験対策</li>
+              <li>2分割・4画面分割ワークスペース</li>
+            </ul>
+          </div>
+          <div class="sponsor-cta">
+            <a
+              class="btn btn-primary"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android 8.0+ · 30言語対応</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Section 2: 5 Interactive Differential Equation Laboratories -->
+    <section class="section section-alt" id="labs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">INTERACTIVE COMPUTATION LABORATORIES</p>
+            <h2 class="section-title">5つの動く微分方程式実験室</h2>
+            <p class="section-sub">
+              パラメータを動かし、キャンバスを直接クリック・ドラッグして「解がどう変化するか」を体で理解するリアルタイム数値実験室。すべてブラウザ上の純粋な数値ソルバーで計算しています。
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-tabs" role="tablist" aria-label="実験室の選択">
+          <button type="button" class="lab-tab is-active" role="tab" aria-selected="true" data-lab-tab="lab-slope">
+            Lab 1 · 方向場＆数値解法 (RK4)
+          </button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="lab-osc">
+            Lab 2 · 減衰・強制振動＆共振
+          </button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="lab-phase">
+            Lab 3 · 相平面＆トレース-行列式図
+          </button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="lab-lorenz">
+            Lab 4 · ローレンツ・カオス
+          </button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="lab-pde">
+            Lab 5 · 熱方程式＆波動方程式 (PDE)
+          </button>
+        </div>
+
+        <!-- Lab 1: Slope Field & Numerical Solvers -->
+        <div class="lab-panel" data-lab-panel="lab-slope">
+          <div class="lab-header">
+            <div>
+              <h3 class="lab-title">Lab 1 · 1階ODE 方向場 ＆ 数値解法比較（Euler vs Heun vs RK4）</h3>
+              <p class="lab-desc">
+                キャンバスをクリックして初期値 $(x_0, y_0)$ を自在に動かし、刻み幅 $h$ によるオイラー法 $O(h)$・ホイン法 $O(h^2)$・RK4 $O(h^4)$ の誤差差を直接比較できます。
+              </p>
+            </div>
+            <span class="classification-pill mono" id="lab1-eq-display">y' = y - x² + 1</span>
+          </div>
+
+          <div class="lab-grid">
+            <div class="lab-stage-col">
+              <div class="canvas-frame canvas-16x10" style="cursor:crosshair;">
+                <canvas id="lab1-canvas"></canvas>
+              </div>
+              <div class="legend-row">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--canvas-teal);"></span>解析解 (Exact)</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--canvas-vermilion);"></span>オイラー法 O(h)</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--canvas-ochre);"></span>ホイン法 O(h²)</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--canvas-emerald);"></span>RK4 O(h⁴)</span>
+              </div>
+            </div>
+
+            <div class="lab-controls-col">
+              <div class="control-group">
+                <h4 class="control-group-title">方程式と初期条件</h4>
+                <div class="slider-field">
+                  <div class="slider-label-row"><label for="lab1-preset">微分方程式プリセット</label></div>
+                  <select id="lab1-preset" class="lab-select">
+                    <option value="quadGrowth" selected>数値誤差の古典例：y' = y - x² + 1</option>
+                    <option value="logistic">ロジスティック成長：y' = 1.2y(1 - y/3)</option>
+                    <option value="linearForced">1階線形（周期外力）：y' = sin(x) - 0.5y</option>
+                    <option value="decay">指数減衰：y' = -0.7y</option>
+                    <option value="separableOsc">変数分離（周期変調）：y' = y cos(x)</option>
+                  </select>
+                </div>
+                <div class="slider-field">
+                  <div class="slider-label-row">
+                    <label for="lab1-h">刻み幅 h</label>
+                    <span class="slider-val" id="lab1-h-val">0.45</span>
+                  </div>
+                  <input type="range" id="lab1-h" min="0.08" max="0.95" step="0.01" value="0.45" />
+                </div>
+                <div class="slider-field">
+                  <div class="slider-label-row">
+                    <label for="lab1-y0">初期値 (x₀, y₀)</label>
+                    <span class="slider-val" id="lab1-y0-val">(0.00, 0.50)</span>
+                  </div>
+                  <input type="range" id="lab1-y0" min="-1.0" max="6.0" step="0.05" value="0.50" />
+                </div>
+              </div>
+
+              <div class="control-group">
+                <h4 class="control-group-title">表示する解法</h4>
+                <div class="check-row">
+                  <label class="check-label"><input type="checkbox" id="lab1-show-exact" checked />解析解</label>
+                  <label class="check-label"><input type="checkbox" id="lab1-show-euler" checked />オイラー</label>
+                  <label class="check-label"><input type="checkbox" id="lab1-show-heun" checked />ホイン</label>
+                  <label class="check-label"><input type="checkbox" id="lab1-show-rk4" checked />RK4</label>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <h4 class="control-group-title">右端 x_max での絶対誤差 |y_num - y_exact|</h4>
+                <div class="metric-grid">
+                  <div class="metric-box">
+                    <div class="metric-box-label">厳密値 y(x_max)</div>
+                    <div class="metric-box-val" id="lab1-m-exact">—</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-box-label">オイラー誤差</div>
+                    <div class="metric-box-val" id="lab1-m-euler" style="color:var(--accent);">—</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-box-label">ホイン誤差</div>
+                    <div class="metric-box-val" id="lab1-m-heun" style="color:var(--ochre);">—</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-box-label">RK4 誤差</div>
+                    <div class="metric-box-val" id="lab1-m-rk4" style="color:var(--success);">—</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 2: 2nd-Order Damped & Forced Oscillator -->
+        <div class="lab-panel" data-lab-panel="lab-osc" hidden>
+          <div class="lab-header">
+            <div>
+              <h3 class="lab-title">Lab 2 · 減衰・強制振動 ＆ 共振シミュレーター</h3>
+              <p class="lab-desc">
+                $m\ddot{x} + c\dot{x} + kx = F_0\cos(\omega t)$ の機械モデル・時間波形・相空間 $(x, \dot{x})$・共振周波数応答 $A(\omega)$ を同時観測します。
+              </p>
+            </div>
+            <span class="classification-pill" id="lab2-m-regime">減衰振動</span>
+          </div>
+
+          <div class="lab-grid">
+            <div class="lab-stage-col">
+              <div class="canvas-frame canvas-16x10">
+                <canvas id="lab2-canvas"></canvas>
+              </div>
+              <div class="canvas-sub-row">
+                <div class="canvas-sub-card">
+                  <div class="canvas-sub-head"><span>相空間軌道 (x, x')</span><span class="mono">Phase</span></div>
+                  <div class="canvas-sub-box"><canvas id="lab2-phase-canvas"></canvas></div>
+                </div>
+                <div class="canvas-sub-card">
+                  <div class="canvas-sub-head"><span>共振曲線 A(ω) · 破線=ω₀</span><span class="mono">Response</span></div>
+                  <div class="canvas-sub-box"><canvas id="lab2-freq-canvas"></canvas></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-controls-col">
+              <div class="control-group">
+                <h4 class="control-group-title">代表モードプリセット</h4>
+                <div class="preset-row">
+                  <button type="button" class="preset-pill" data-osc-preset="underdamped">減衰振動</button>
+                  <button type="button" class="preset-pill" data-osc-preset="critical">臨界減衰</button>
+                  <button type="button" class="preset-pill" data-osc-preset="overdamped">過減衰</button>
+                  <button type="button" class="preset-pill" data-osc-preset="beats">うなり</button>
+                  <button type="button" class="preset-pill is-active" data-osc-preset="resonance">共振</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <h4 class="control-group-title">物理パラメータ</h4>
+                <div class="slider-field">
+                  <div class="slider-label-row"><label for="lab2-m">質量 m</label><span class="slider-val" id="lab2-m-val">1.00</span></div>
+                  <input type="range" id="lab2-m" min="0.4" max="3.0" step="0.1" value="1.0" />
+                </div>
+                <div class="slider-field">
+                  <div class="slider-label-row"><label for="lab2-c">減衰係数 c</label><span class="slider-val" id="lab2-c-val">0.25</span></div>
+                  <input type="range" id="lab2-c" min="0.0" max="8.0" step="0.05" value="0.25" />
+                </div>
+                <div class="slider-field">
+                  <div class="slider-label-row"><label for="lab2-k">ばね定数 k</label><span class="slider-val" id="lab2-k-val">4.00</span></div>
+                  <input type="range" id="lab2-k" min="0.5" max="10.0" step="0.1" value="4.0" />
+                </div>
+                <div class="slider-field">
+                  <div class="slider-label-row"><label for="lab2-f0">外力振幅 F₀</label><span class="slider-val" id="lab2-f0-val">1.20</span></div>
+                  <input type="range" id="lab2-f0" min="0.0" max="3.0" step="0.1" value="1.2" />
+                </div>
+                <div class="slider-field">
+                  <div class="slider-label-row"><label for="lab2-w">外力角振動数 ω</label><span class="slider-val" id="lab2-w-val">2.00</span></div>
+                  <input type="range" id="lab2-w" min="0.2" max="4.8" step="0.02" value="2.0" />
+                </div>
+                <div class="lab-action-row" style="margin-top:12px;">
+                  <button type="button" class="btn btn-primary btn-sm" id="lab2-play-btn">一時停止</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="lab2-reset-btn">時刻リセット</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <h4 class="control-group-title">解析指標</h4>
+                <div class="metric-grid">
+                  <div class="metric-box">
+                    <div class="metric-box-label">固有角振動数 ω₀</div>
+                    <div class="metric-box-val" id="lab2-m-w0">—</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-box-label">減衰比 ζ</div>
+                    <div class="metric-box-val" id="lab2-m-zeta">—</div>
+                  </div>
+                  <div class="metric-box" style="grid-column:1/-1;">
+                    <div class="metric-box-label">特性方程式の根 λ₁, λ₂</div>
+                    <div class="metric-box-val" id="lab2-m-roots">—</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 3: 2D Phase Plane & Trace-Det Map -->
+        <div class="lab-panel" data-lab-panel="lab-phase" hidden>
+          <div class="lab-header">
+            <div>
+              <h3 class="lab-title">Lab 3 · 2次元相平面 ＆ トレース-行列式図 (Trace-Det Plane)</h3>
+              <p class="lab-desc">
+                相平面をクリックして好きな初期点から解軌道を放てます。線形系では行列 $A$ の固有値・ヌルクライン・$\tau$-$\Delta$ 平面上の位置がリアルタイム連動します。
+              </p>
+            </div>
+            <span class="classification-pill" id="lab3-m-type">安定渦状点</span>
+          </div>
+
+          <div class="lab-grid">
+            <div class="lab-stage-col">
+              <div class="canvas-frame canvas-16x10" style="cursor:crosshair;">
+                <canvas id="lab3-canvas"></canvas>
+              </div>
+              <div class="legend-row">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--canvas-teal);"></span>解軌道 / x'=0 ヌルクライン</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--canvas-vermilion);"></span>解軌道 / 実固有ベクトル</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--canvas-ochre);"></span>y'=0 ヌルクライン</span>
+              </div>
+            </div>
+
+            <div class="lab-controls-col">
+              <div class="control-group">
+                <h4 class="control-group-title">解析モード</h4>
+                <div class="preset-row" style="margin-bottom:12px;">
+                  <button type="button" class="preset-pill is-active" data-phase-mode="linear">線形系 x' = Ax</button>
+                  <button type="button" class="preset-pill" data-phase-mode="nonlinear">非線形力学系</button>
+                </div>
+
+                <!-- Linear Controls -->
+                <div id="lab3-linear-controls">
+                  <div class="preset-row" style="margin-bottom:12px;">
+                    <button type="button" class="preset-pill" data-lin-preset="stableNode">安定節点</button>
+                    <button type="button" class="preset-pill" data-lin-preset="saddle">鞍点</button>
+                    <button type="button" class="preset-pill" data-lin-preset="center">渦心点</button>
+                    <button type="button" class="preset-pill is-active" data-lin-preset="stableSpiral">安定渦状</button>
+                    <button type="button" class="preset-pill" data-lin-preset="unstableSpiral">不安定渦状</button>
+                    <button type="button" class="preset-pill" data-lin-preset="degenerate">縮退節点</button>
+                  </div>
+                  <div class="slider-field">
+                    <div class="slider-label-row"><label for="lab3-a">a (1,1)</label><span class="slider-val" id="lab3-a-val">-0.5</span></div>
+                    <input type="range" id="lab3-a" min="-2.2" max="2.2" step="0.1" value="-0.5" />
+                  </div>
+                  <div class="slider-field">
+                    <div class="slider-label-row"><label for="lab3-b">b (1,2)</label><span class="slider-val" id="lab3-b-val">-1.6</span></div>
+                    <input type="range" id="lab3-b" min="-2.2" max="2.2" step="0.1" value="-1.6" />
+                  </div>
+                  <div class="slider-field">
+                    <div class="slider-label-row"><label for="lab3-c">c (2,1)</label><span class="slider-val" id="lab3-c-val">1.6</span></div>
+                    <input type="range" id="lab3-c" min="-2.2" max="2.2" step="0.1" value="1.6" />
+                  </div>
+                  <div class="slider-field">
+                    <div class="slider-label-row"><label for="lab3-d">d (2,2)</label><span class="slider-val" id="lab3-d-val">-0.5</span></div>
+                    <input type="range" id="lab3-d" min="-2.2" max="2.2" step="0.1" value="-0.5" />
+                  </div>
+                  <div style="margin-top:8px;">
+                    <label class="check-label"><input type="checkbox" id="lab3-show-nullclines" checked />ヌルクラインを表示</label>
+                  </div>
+                </div>
+
+                <!-- Nonlinear Controls -->
+                <div id="lab3-nonlinear-controls" hidden>
+                  <select id="lab3-nl-select" class="lab-select" style="margin-bottom:8px;">
+                    <option value="pendulum">減衰単振り子</option>
+                    <option value="vanderpol">ファン・デル・ポール振動子（リミットサイクル）</option>
+                    <option value="lotka">ロトカ-ヴォルテラ捕食-被食系</option>
+                    <option value="duffing">ダフィング二重力井戸</option>
+                  </select>
+                  <p id="lab3-nl-desc" style="margin:0;font-size:0.8rem;color:var(--text-secondary);"></p>
+                </div>
+
+                <div class="lab-action-row" style="margin-top:12px;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="lab3-clear-btn">軌道をすべてクリア</button>
+                </div>
+              </div>
+
+              <div class="canvas-sub-card">
+                <div class="canvas-sub-head"><span>トレース-行列式図 (τ–Δ Plane)</span><span class="mono">Δ = τ²/4</span></div>
+                <div class="canvas-sub-box"><canvas id="lab3-td-canvas"></canvas></div>
+              </div>
+
+              <div class="metric-grid">
+                <div class="metric-box">
+                  <div class="metric-box-label">トレース τ = a+d</div>
+                  <div class="metric-box-val" id="lab3-m-trace">—</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-box-label">行列式 Δ = ad-bc</div>
+                  <div class="metric-box-val" id="lab3-m-det">—</div>
+                </div>
+                <div class="metric-box" style="grid-column:1/-1;">
+                  <div class="metric-box-label">固有値 λ₁, λ₂</div>
+                  <div class="metric-box-val" id="lab3-m-eig">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 4: 3D Lorenz Attractor & Butterfly Effect -->
+        <div class="lab-panel" data-lab-panel="lab-lorenz" hidden>
+          <div class="lab-header">
+            <div>
+              <h3 class="lab-title">Lab 4 · ローレンツ・アトラクター ＆ バタフライ効果実験室</h3>
+              <p class="lab-desc">
+                初期値がわずか $\Delta x_0 = 10^{-4}$ だけ異なる2つの軌道（青緑と朱赤）が、決定論的方程式に従いながら指数関数的に分離していく様を3D回転視点と対数距離グラフで観察します。
+              </p>
+            </div>
+            <span class="classification-pill is-warm mono">Δx₀ = 0.0001</span>
+          </div>
+
+          <div class="lab-grid">
+            <div class="lab-stage-col">
+              <div class="canvas-frame canvas-16x10" style="cursor:grab;">
+                <canvas id="lab4-canvas"></canvas>
+              </div>
+              <div class="canvas-sub-card">
+                <div class="canvas-sub-head">
+                  <span>2軌道間距離の対数推移 log₁₀‖r_A(t) - r_B(t)‖</span>
+                  <span class="mono">傾き ≈ リアプノフ指数</span>
+                </div>
+                <div class="canvas-sub-box" style="aspect-ratio:22/7;"><canvas id="lab4-div-canvas"></canvas></div>
+              </div>
+            </div>
+
+            <div class="lab-controls-col">
+              <div class="control-group">
+                <h4 class="control-group-title">ローレンツ系プリセット</h4>
+                <div class="preset-row">
+                  <button type="button" class="preset-pill is-active" data-lorenz-preset="chaos">古典カオス (ρ=28)</button>
+                  <button type="button" class="preset-pill" data-lorenz-preset="fixed">安定平衡点 (ρ=10)</button>
+                  <button type="button" class="preset-pill" data-lorenz-preset="transient">過渡カオス (ρ=21)</button>
+                  <button type="button" class="preset-pill" data-lorenz-preset="periodic">周期窓 (ρ=99.96)</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <h4 class="control-group-title">パラメータ調整</h4>
+                <div class="slider-field">
+                  <div class="slider-label-row"><label for="lab4-sigma">プラントル数 σ</label><span class="slider-val" id="lab4-sigma-val">10.0</span></div>
+                  <input type="range" id="lab4-sigma" min="2" max="20" step="0.5" value="10" />
+                </div>
+                <div class="slider-field">
+                  <div class="slider-label-row"><label for="lab4-rho">レイリー数 ρ</label><span class="slider-val" id="lab4-rho-val">28.00</span></div>
+                  <input type="range" id="lab4-rho" min="1" max="105" step="0.5" value="28" />
+                </div>
+                <div class="slider-field">
+                  <div class="slider-label-row"><label for="lab4-beta">幾何定数 β</label><span class="slider-val" id="lab4-beta-val">2.67</span></div>
+                  <input type="range" id="lab4-beta" min="0.5" max="6" step="0.05" value="2.67" />
+                </div>
+                <div class="check-row" style="margin-top:10px;">
+                  <label class="check-label"><input type="checkbox" id="lab4-twin" checked />双子軌道（+10⁻⁴）を表示</label>
+                  <label class="check-label"><input type="checkbox" id="lab4-orbit" checked />自動ゆっくり回転</label>
+                </div>
+                <div class="lab-action-row" style="margin-top:12px;">
+                  <button type="button" class="btn btn-primary btn-sm" id="lab4-play-btn">一時停止</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="lab4-reset-btn">初期値から再出発</button>
+                </div>
+              </div>
+
+              <div class="metric-grid">
+                <div class="metric-box">
+                  <div class="metric-box-label">経過時間 t</div>
+                  <div class="metric-box-val" id="lab4-m-time">0.0 s</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-box-label">現在距離 ‖r_A - r_B‖</div>
+                  <div class="metric-box-val" id="lab4-m-dist" style="color:var(--accent);">1.00e-4</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 5: 1D PDE Laboratory (Heat & Wave Equation) -->
+        <div class="lab-panel" data-lab-panel="lab-pde" hidden>
+          <div class="lab-header">
+            <div>
+              <h3 class="lab-title">Lab 5 · 偏微分方程式（PDE）実験室：熱方程式 ＆ 波動方程式</h3>
+              <p class="lab-desc">
+                キャンバス上を直接ドラッグして好きな初期温度分布・弦の形を描けます。熱方程式の高周波減衰（$e^{-\alpha n^2\pi^2 t}$）と波動方程式の波の反射・干渉をフーリエスペクトルと同時に体感できます。
+              </p>
+            </div>
+            <span class="classification-pill mono" id="lab5-eq-formula">∂u/∂t = α ∂²u/∂x²</span>
+          </div>
+
+          <div class="lab-grid">
+            <div class="lab-stage-col">
+              <div class="canvas-frame canvas-16x10" style="cursor:crosshair;">
+                <canvas id="lab5-canvas"></canvas>
+              </div>
+              <div class="canvas-sub-card">
+                <div class="canvas-sub-head">
+                  <span>フーリエモードスペクトル (n = 1 … 10)</span>
+                  <span class="mono">高周波モードの減衰 / 保存を比較</span>
+                </div>
+                <div class="canvas-sub-box" style="aspect-ratio:22/7;"><canvas id="lab5-spec-canvas"></canvas></div>
+              </div>
+            </div>
+
+            <div class="lab-controls-col">
+              <div class="control-group">
+                <h4 class="control-group-title">偏微分方程式の選択</h4>
+                <div class="preset-row">
+                  <button type="button" class="preset-pill is-active" data-pde-eq="heat">熱方程式（放物型）</button>
+                  <button type="button" class="preset-pill" data-pde-eq="wave">波動方程式（双曲型）</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <h4 class="control-group-title">境界条件</h4>
+                <div class="preset-row">
+                  <button type="button" class="preset-pill is-active" data-pde-bc="dirichlet">ディリクレ固定端 (u=0)</button>
+                  <button type="button" class="preset-pill" data-pde-bc="neumann">ノイマン自由・断熱端 (u_x=0)</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <h4 class="control-group-title">初期分布（キャンバス直接描画も可）</h4>
+                <div class="preset-row" style="margin-bottom:12px;">
+                  <button type="button" class="preset-pill is-active" data-pde-shape="box">矩形パルス</button>
+                  <button type="button" class="preset-pill" data-pde-shape="gaussian">ガウス波束</button>
+                  <button type="button" class="preset-pill" data-pde-shape="harmonics">高調波合成</button>
+                  <button type="button" class="preset-pill" data-pde-shape="pluck">三角波（はじき）</button>
+                </div>
+
+                <div class="slider-field">
+                  <div class="slider-label-row">
+                    <label for="lab5-speed" id="lab5-speed-label">熱拡散率 α</label>
+                    <span class="slider-val" id="lab5-speed-val">0.018</span>
+                  </div>
+                  <input type="range" id="lab5-speed" min="0.004" max="0.060" step="0.002" value="0.018" />
+                </div>
+
+                <div class="lab-action-row" style="margin-top:12px;">
+                  <button type="button" class="btn btn-primary btn-sm" id="lab5-play-btn">一時停止</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="lab5-reset-btn">初期分布へ戻す</button>
+                </div>
+              </div>
+
+              <div class="metric-grid">
+                <div class="metric-box">
+                  <div class="metric-box-label">シミュレーション時刻 t</div>
+                  <div class="metric-box-val" id="lab5-m-time">0.00 s</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-box-label">RMS振幅 ‖u‖₂</div>
+                  <div class="metric-box-val" id="lab5-m-energy">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Reference Maps (ODE Diagnostic Table, Laplace Table, Classic Pitfalls) -->
+    <section class="section" id="reference">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">STRATEGIC REFERENCE MAPS</p>
+            <h2 class="section-title">解法診断マップ・ラプラス変換表・落とし穴 6選</h2>
+            <p class="section-sub">
+              目の前の微分方程式を見た瞬間に「どの解法を選べばよいか」を見抜くための実戦リファレンス集。
+            </p>
+          </div>
+        </div>
+
+        <!-- 3a. Method Selector Table -->
+        <div class="ref-card">
+          <div class="ref-card-head">
+            <h3 class="ref-card-title">微分方程式「型と解法」完全診断チャート</h3>
+            <div class="preset-row" role="group" aria-label="方程式カテゴリ絞り込み">
+              <button type="button" class="preset-pill is-active" data-method-cat="all">すべて</button>
+              <button type="button" class="preset-pill" data-method-cat="1階ODE">1階ODE</button>
+              <button type="button" class="preset-pill" data-method-cat="2階ODE">2階ODE</button>
+              <button type="button" class="preset-pill" data-method-cat="連立・非線形">連立・非線形</button>
+              <button type="button" class="preset-pill" data-method-cat="PDE">PDE</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th>分類・名称</th>
+                  <th>標準形</th>
+                  <th>見分け方の決め手</th>
+                  <th>解法ステップ</th>
+                  <th>代表的な物理・応用モデル</th>
+                </tr>
+              </thead>
+              <tbody id="methods-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3b. Laplace Transform Quick Reference -->
+        <div class="ref-card">
+          <div class="ref-card-head">
+            <h3 class="ref-card-title">ラプラス変換 公式早見表（15公式）</h3>
+            <div class="preset-row" role="group" aria-label="ラプラス変換カテゴリ">
+              <button type="button" class="preset-pill is-active" data-laplace-cat="all">すべて</button>
+              <button type="button" class="preset-pill" data-laplace-cat="基本関数">基本関数</button>
+              <button type="button" class="preset-pill" data-laplace-cat="三角関数">三角関数</button>
+              <button type="button" class="preset-pill" data-laplace-cat="減衰振動">減衰振動</button>
+              <button type="button" class="preset-pill" data-laplace-cat="演算則">演算則</button>
+              <button type="button" class="preset-pill" data-laplace-cat="不連続入力">不連続入力</button>
+            </div>
+          </div>
+          <div class="laplace-grid" id="laplace-grid"></div>
+        </div>
+
+        <!-- 3c. Classic Pitfalls -->
+        <div style="margin-top:32px;">
+          <h3 class="ref-card-title" style="margin-bottom:16px;">試験・研究で頻発する 6つの典型的な落とし穴</h3>
+          <div class="pitfalls-grid" id="pitfalls-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Practice Quiz (20Q) & Searchable Glossary (48 Terms) -->
+    <section class="section section-alt" id="quiz-glossary">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">PRACTICE &amp; REFERENCE</p>
+            <h2 class="section-title">実戦演習クイズ 20問 ＆ 用語・公式辞典 48語</h2>
+            <p class="section-sub">
+              理解度をチェックする4択演習（間違えた問題だけの集中復習モード搭載）と、微分方程式の必須概念を網羅したリアルタイム検索辞典。
+            </p>
+          </div>
+          <div class="qg-switcher" role="tablist">
+            <button type="button" class="qg-tab is-active" data-qg-tab="quiz">実戦クイズ (20問)</button>
+            <button type="button" class="qg-tab" data-qg-tab="glossary">用語・公式辞典 (48語)</button>
+          </div>
+        </div>
+
+        <!-- Quiz Pane -->
+        <div id="pane-quiz">
+          <div class="quiz-shell">
+            <div class="quiz-toolbar">
+              <div class="preset-row" role="group" aria-label="クイズ出題分野">
+                <button type="button" class="preset-pill is-active" data-quiz-cat="すべて">すべて (20)</button>
+                <button type="button" class="preset-pill" data-quiz-cat="1階ODE">1階ODE</button>
+                <button type="button" class="preset-pill" data-quiz-cat="2階・ラプラス">2階・ラプラス</button>
+                <button type="button" class="preset-pill" data-quiz-cat="連立・非線形">連立・非線形</button>
+                <button type="button" class="preset-pill" data-quiz-cat="数値解法・PDE">数値解法・PDE</button>
+              </div>
+              <span class="mono" id="quiz-counter-label" style="font-size:0.82rem;color:var(--text-muted);">第 1 問 / 全 20 問</span>
+            </div>
+            <div class="quiz-progress-bar">
+              <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+            </div>
+            <div id="quiz-stage"></div>
+          </div>
+        </div>
+
+        <!-- Glossary Pane -->
+        <div id="pane-glossary" hidden>
+          <div class="glossary-toolbar">
+            <input
+              type="search"
+              id="glossary-search"
+              class="glossary-search"
+              placeholder="用語・英語名・キーワードで絞り込み（例：積分因子, ロンスキアン, カオス, CFL）"
+              aria-label="用語辞典を検索"
+            />
+            <div class="preset-row" role="group" aria-label="用語カテゴリ">
+              <button type="button" class="preset-pill is-active" data-glossary-cat="all">すべて</button>
+              <button type="button" class="preset-pill" data-glossary-cat="基礎・1階">基礎・1階</button>
+              <button type="button" class="preset-pill" data-glossary-cat="2階・振動">2階・振動</button>
+              <button type="button" class="preset-pill" data-glossary-cat="ラプラス変換">ラプラス変換</button>
+              <button type="button" class="preset-pill" data-glossary-cat="連立・非線形">連立・非線形</button>
+              <button type="button" class="preset-pill" data-glossary-cat="数値・PDE">数値・PDE</button>
+            </div>
+            <span class="mono" id="glossary-count" style="font-size:0.8rem;color:var(--text-muted);">48 / 48 語</span>
+          </div>
+          <div class="glossary-grid" id="glossary-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sponsor Banner 2: Compact PR Strip before Footer -->
+    <aside class="sponsor-section" aria-label="スポンサー案内：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-compact">
+          <div class="sponsor-compact-left">
+            <img class="sponsor-compact-logo" src="./assets/hisator-logo.png" width="48" height="48" alt="HisatorNotebook" decoding="async" />
+            <div class="sponsor-compact-text">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;">
+                <span class="sponsor-pr-badge">PR · 広告</span>
+                <span style="font-size:0.75rem;color:var(--text-muted);">Windows / Android 対応 · 無料から利用可能</span>
+              </div>
+              <h3>学んだ微分方程式を「自分だけの知識マップ」に整理しませんか？ — HisatorNotebook</h3>
+              <p>マインドマップ・PDF直接書き込み・広告なし動画メモ・3大AI・317資格試験対策を1つに統合したオールインワン学習ノート。</p>
+            </div>
+          </div>
+          <a
+            class="btn btn-warm btn-sm"
+            id="ad-bottom-cta"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            hisator-notebook.com を見る ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Site Footer with Live Visitor Counter Showcase -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="#top">
+            <img class="brand-mark" src="./favicon.svg" width="32" height="32" alt="" />
+            <span class="brand-text">
+              <span class="brand-title">微分方程式アトラス</span>
+              <span class="brand-sub">Differential Equations Atlas</span>
+            </span>
+          </a>
+          <p>
+            1階ODE・変数分離・積分因子・2階線形振動と共振・ラプラス変換・連立ODE・相平面・非線形カオス・RK4数値解法・偏微分方程式（熱・波動）までを、数式と動く実験室で網羅的に学べるオープン学習サイトです。
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-links-title">クイックリンク</h3>
+          <ul class="footer-links">
+            <li><a href="#curriculum">全12章カリキュラム</a></li>
+            <li><a href="#labs">動く実験室 (5ラボ)</a></li>
+            <li><a href="#reference">型と解法診断チャート</a></li>
+            <li><a href="#reference">ラプラス変換早見表</a></li>
+            <li><a href="#quiz-glossary">実戦演習クイズ 20問</a></li>
+            <li><a href="#quiz-glossary">用語・公式辞典 48語</a></li>
+            <li><a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook (PR) ↗</a></li>
+            <li><a href="https://pg-darksan.github.io/" target="_blank" rel="noopener noreferrer">制作サイト一覧 ↗</a></li>
+          </ul>
+        </div>
+
+        <!-- Visitor Counter Card -->
+        <div class="visitor-card" aria-label="サイト来客数カウンター">
+          <div class="visitor-card-head">
+            <span class="visitor-card-title">来客数カウンター</span>
+            <span class="vc-live-badge">
+              <span class="vc-dot" id="vc-status-dot"></span>
+              <span id="vc-status-note">集計中...</span>
+            </span>
+          </div>
+          <div class="visitor-stats">
+            <div class="visitor-stat-box">
+              <div class="visitor-stat-label">サイト累計来客数</div>
+              <div class="visitor-stat-num" id="footer-visitor-count">...</div>
+            </div>
+            <div class="visitor-stat-box">
+              <div class="visitor-stat-label">あなたの訪問回数</div>
+              <div class="visitor-stat-num" id="personal-visit-count">1</div>
+            </div>
+          </div>
+          <p class="visitor-note">
+            同一ブラウザからのアクセスは1日1回まで全体カウントに加算されます（Abacus API によるリアルタイム集計）。
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 微分方程式アトラス (Differential Equations Atlas) · Built with Pure HTML/CSS/JS &amp; KaTeX</span>
+        <span>Hosted on GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Site-Wide Quick Search Modal -->
+  <div class="modal-backdrop" id="search-modal-backdrop" hidden>
+    <div class="search-modal" role="dialog" aria-modal="true" aria-label="サイト内検索">
+      <div class="search-modal-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          id="search-modal-input"
+          class="search-modal-input"
+          placeholder="章・解法・用語を検索（例：積分因子, 共振, ラプラス, ローレンツ, RK4, 熱方程式）"
+          autocomplete="off"
+        />
+        <button type="button" class="btn btn-ghost btn-xs" id="close-search-btn">ESC</button>
+      </div>
+      <div class="search-modal-results" id="search-modal-results"></div>
+    </div>
+  </div>
+</body>
+</html>
