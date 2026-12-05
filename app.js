@@ -183,6 +183,7 @@
           renderReader();
         });
       });
+      renderMath(grid);
     }
 
     function renderReader() {

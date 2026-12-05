@@ -849,7 +849,7 @@
     // ラプラス変換 (6)
     { term: "ラプラス変換", en: "Laplace Transform", cat: "ラプラス変換", def: "時間領域 $t \\ge 0$ の関数を複素周波数 $s$ の関数へ写し、微分方程式を代数方程式に変換する積分変換。", formula: "$F(s) = \\int_0^\\infty e^{-st}f(t)\\,dt$" },
     { term: "伝達関数", en: "Transfer Function", cat: "ラプラス変換", def: "ゼロ初期条件のもとでの出力と入力のラプラス変換の比。系の入出力特性と安定性を極・零点で表す。", formula: "$G(s) = Y(s)/U(s)$" },
-    { term: "単位ステップ関数", en: "Heaviside Step Function", cat: "ラプラス変換", def: "時刻 $t=c$ で $0$ から $1$ に不連続に立ち上がる関数。スイッチ投入や区分的定義関数を表現する。", formula: "$u_c(t) = \\begin{cases} 0 & (t<c) \\\\ 1 & (t \\ge c) \\end{cases}$" },
+    { term: "単位ステップ関数", en: "Heaviside Step Function", cat: "ラプラス変換", def: "時刻 $t=c$ で $0$ から $1$ に不連続に立ち上がる関数。スイッチ投入や区分的定義関数を表現する。", formula: "$u_c(t) = \\begin{cases} 0 & (t \\lt c) \\\\ 1 & (t \\ge c) \\end{cases}$" },
     { term: "ディラックのデルタ関数", en: "Dirac Delta Distribution", cat: "ラプラス変換", def: "1点に無限大の鋭いピークを持ち全積分が $1$ となる超関数。瞬間的な衝撃力（インパルス）をモデル化する。", formula: "$\\int_{-\\infty}^{\\infty} f(t)\\delta(t-c)\\,dt = f(c)$" },
     { term: "畳み込み (Convolution)", en: "Convolution", cat: "ラプラス変換", def: "インパルス応答と任意入力を重ね合わせる積分演算。ラプラス領域では単純な掛け算になる。", formula: "$(f*g)(t) = \\int_0^t f(t-\\tau)g(\\tau)\\,d\\tau$" },
     { term: "グリーン関数", en: "Green's Function", cat: "ラプラス変換", def: "点源（デルタ関数）入力に対する基本応答。一般の外力に対する解を積分重ね合わせで表現できる。", formula: "$L[G(x,\\xi)] = \\delta(x-\\xi)$" },

@@ -150,6 +150,10 @@ canvas {
   max-width: 100%;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 a {
   color: var(--primary);
   text-decoration: none;
@@ -574,7 +578,7 @@ button {
 
 .hero-canvas-hint {
   position: absolute;
-  bottom: 10px;
+  top: 10px;
   right: 12px;
   padding: 4px 10px;
   border-radius: 999px;
@@ -929,6 +933,7 @@ button {
   border-radius: var(--radius-sm);
   margin: 12px 0;
   overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .formula-label {
@@ -1527,7 +1532,8 @@ input[type="range"] {
 .laplace-formula {
   font-size: 0.92rem;
   overflow-x: auto;
-  padding: 4px 0;
+  overflow-y: hidden;
+  padding: 6px 0;
 }
 
 .laplace-note {
@@ -1585,6 +1591,7 @@ input[type="range"] {
   font-size: 0.83rem;
   color: var(--text);
   overflow-x: auto;
+  overflow-y: hidden;
 }
 
 /* ==========================================================================
@@ -1833,6 +1840,7 @@ input[type="range"] {
   border-top: 1px dashed var(--border);
   font-size: 0.84rem;
   overflow-x: auto;
+  overflow-y: hidden;
 }
 
 /* ==========================================================================
