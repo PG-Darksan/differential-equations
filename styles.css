@@ -487,6 +487,14 @@ button {
   color: var(--text);
 }
 
+.hero-title-site {
+  display: block;
+  font-size: 0.42em;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin-bottom: 0.5em;
+}
+
 .hero-lead {
   margin: 0 0 26px;
   font-size: 0.98rem;
