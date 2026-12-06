@@ -6,7 +6,7 @@
   <title>微分方程式アトラス — 1階ODEから振動・ラプラス変換・相平面・カオス・PDEまで直感と数式で学ぶ</title>
   <meta
     name="description"
-    content="方向場・変数分離・積分因子・2階線形振動と共振・ラプラス変換・連立ODEとトレース-行列式分類・非線形力学系とローレンツカオス・数値解法RK4・熱方程式と波動方程式まで、全12章と5つの動く実験室・クイズ20問・用語辞典48語で体系的に学べる微分方程式学習サイト。"
+    content="方向場・変数分離・積分因子・2階線形振動と共振・ラプラス変換・連立ODEとトレース-行列式分類・非線形力学系とローレンツカオス・数値解法RK4・熱方程式と波動方程式まで、全12章と5つの動く実験室・クイズ20問・用語辞典48語で学べる微分方程式学習サイト。"
   />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="微分方程式アトラス — Differential Equations Atlas" />
@@ -118,7 +118,7 @@
           <p class="hero-kicker">COMPREHENSIVE DIFFERENTIAL EQUATIONS ATLAS</p>
           <h1 class="hero-title">変化の法則から、<br />未来の軌道を描く。</h1>
           <p class="hero-lead">
-            方向場の幾何学的直感と変数分離・積分因子から、2階線形振動と共振・ラプラス変換・連立ODEとトレース-行列式図・リミットサイクルとローレンツカオス・4次ルンゲ-クッタ法（RK4）、そして熱方程式・波動方程式の偏微分方程式（PDE）まで。数式と動く実験室で一気通貫に体系化しました。
+            方向場の幾何学的直感と変数分離・積分因子から、2階線形振動と共振・ラプラス変換・連立ODEとトレース-行列式図・リミットサイクルとローレンツカオス・4次ルンゲ-クッタ法（RK4）、そして熱方程式・波動方程式の偏微分方程式（PDE）まで。数式と動く実験室で体系化
           </p>
           <div class="hero-cta-row">
             <a class="btn btn-primary" href="#curriculum">第1章から体系的に学ぶ</a>
@@ -175,7 +175,7 @@
             <p class="section-eyebrow">STRUCTURED CURRICULUM · 4 STAGES</p>
             <h2 class="section-title">全12章カリキュラム</h2>
             <p class="section-sub">
-              高校微積の延長にある変数分離から、大学の物理・工学・制御・数値解析・PDEまでを4ステージに整理。各章には直感解説・公式・ステップ例題・つまずき注意点を収録しています。
+              高校微積の延長にある変数分離から、大学の物理・工学・制御・数値解析・PDEまでを4ステージに整理。各章に直感解説・公式・ステップ例題・つまずき注意点を収録
             </p>
           </div>
           <div class="progress-card" aria-label="学習進捗">
@@ -210,7 +210,7 @@
             <p class="section-eyebrow">INTERACTIVE COMPUTATION LABORATORIES</p>
             <h2 class="section-title">5つの動く微分方程式実験室</h2>
             <p class="section-sub">
-              パラメータを動かし、キャンバスを直接クリック・ドラッグして「解がどう変化するか」を体で理解するリアルタイム数値実験室。すべてブラウザ上の純粋な数値ソルバーで計算しています。
+              パラメータを動かし、キャンバスをクリック・ドラッグして「解がどう変化するか」を体感するリアルタイム数値実験室。計算はすべてブラウザ上の数値ソルバー
             </p>
           </div>
         </div>
@@ -239,7 +239,7 @@
             <div>
               <h3 class="lab-title">Lab 1 · 1階ODE 方向場 ＆ 数値解法比較（Euler vs Heun vs RK4）</h3>
               <p class="lab-desc">
-                キャンバスをクリックして初期値 $(x_0, y_0)$ を自在に動かし、刻み幅 $h$ によるオイラー法 $O(h)$・ホイン法 $O(h^2)$・RK4 $O(h^4)$ の誤差差を直接比較できます。
+                キャンバスをクリックして初期値 $(x_0, y_0)$ を動かし、刻み幅 $h$ によるオイラー法 $O(h)$・ホイン法 $O(h^2)$・RK4 $O(h^4)$ の誤差を比較できる
               </p>
             </div>
             <span class="classification-pill mono" id="lab1-eq-display">y' = y - x² + 1</span>
@@ -328,7 +328,7 @@
             <div>
               <h3 class="lab-title">Lab 2 · 減衰・強制振動 ＆ 共振シミュレーター</h3>
               <p class="lab-desc">
-                $m\ddot{x} + c\dot{x} + kx = F_0\cos(\omega t)$ の機械モデル・時間波形・相空間 $(x, \dot{x})$・共振周波数応答 $A(\omega)$ を同時観測します。
+                $m\ddot{x} + c\dot{x} + kx = F_0\cos(\omega t)$ の機械モデル・時間波形・相空間 $(x, \dot{x})$・共振周波数応答 $A(\omega)$ を同時に観測
               </p>
             </div>
             <span class="classification-pill" id="lab2-m-regime">減衰振動</span>
@@ -418,7 +418,7 @@
             <div>
               <h3 class="lab-title">Lab 3 · 2次元相平面 ＆ トレース-行列式図 (Trace-Det Plane)</h3>
               <p class="lab-desc">
-                相平面をクリックして好きな初期点から解軌道を放てます。線形系では行列 $A$ の固有値・ヌルクライン・$\tau$-$\Delta$ 平面上の位置がリアルタイム連動します。
+                相平面をクリックして任意の初期点から解軌道を描ける。線形系では行列 $A$ の固有値・ヌルクライン・$\tau$-$\Delta$ 平面上の位置がリアルタイムで連動する
               </p>
             </div>
             <span class="classification-pill" id="lab3-m-type">安定渦状点</span>
@@ -520,7 +520,7 @@
             <div>
               <h3 class="lab-title">Lab 4 · ローレンツ・アトラクター ＆ バタフライ効果実験室</h3>
               <p class="lab-desc">
-                初期値がわずか $\Delta x_0 = 10^{-4}$ だけ異なる2つの軌道（青緑と朱赤）が、決定論的方程式に従いながら指数関数的に分離していく様を3D回転視点と対数距離グラフで観察します。
+                初期値がわずか $\Delta x_0 = 10^{-4}$ だけ異なる2つの軌道（青緑と朱赤）が、決定論的方程式に従いながら指数関数的に分離する様子を3D回転視点と対数距離グラフで観察
               </p>
             </div>
             <span class="classification-pill is-warm mono">Δx₀ = 0.0001</span>
@@ -595,7 +595,7 @@
             <div>
               <h3 class="lab-title">Lab 5 · 偏微分方程式（PDE）実験室：熱方程式 ＆ 波動方程式</h3>
               <p class="lab-desc">
-                キャンバス上を直接ドラッグして好きな初期温度分布・弦の形を描けます。熱方程式の高周波減衰（$e^{-\alpha n^2\pi^2 t}$）と波動方程式の波の反射・干渉をフーリエスペクトルと同時に体感できます。
+                キャンバスをドラッグして初期温度分布・弦の形を描ける。熱方程式の高周波減衰（$e^{-\alpha n^2\pi^2 t}$）と波動方程式の波の反射・干渉を、フーリエスペクトルと同時に体感できる
               </p>
             </div>
             <span class="classification-pill mono" id="lab5-eq-formula">∂u/∂t = α ∂²u/∂x²</span>
@@ -679,7 +679,7 @@
             <p class="section-eyebrow">STRATEGIC REFERENCE MAPS</p>
             <h2 class="section-title">解法診断マップ・ラプラス変換表・落とし穴 6選</h2>
             <p class="section-sub">
-              目の前の微分方程式を見た瞬間に「どの解法を選べばよいか」を見抜くための実戦リファレンス集。
+              微分方程式を見て「どの解法を選ぶか」を判断するための実戦リファレンス
             </p>
           </div>
         </div>
@@ -744,7 +744,7 @@
             <p class="section-eyebrow">PRACTICE &amp; REFERENCE</p>
             <h2 class="section-title">実戦演習クイズ 20問 ＆ 用語・公式辞典 48語</h2>
             <p class="section-sub">
-              理解度をチェックする4択演習（間違えた問題だけの集中復習モード搭載）と、微分方程式の必須概念を網羅したリアルタイム検索辞典。
+              理解度を確認する4択演習（間違えた問題だけの復習モード付き）と、必須概念のリアルタイム検索辞典
             </p>
           </div>
           <div class="qg-switcher" role="tablist">
@@ -839,7 +839,7 @@
             </span>
           </a>
           <p>
-            1階ODE・変数分離・積分因子・2階線形振動と共振・ラプラス変換・連立ODE・相平面・非線形カオス・RK4数値解法・偏微分方程式（熱・波動）までを、数式と動く実験室で網羅的に学べるオープン学習サイトです。
+            1階ODE・変数分離・積分因子・2階線形振動と共振・ラプラス変換・連立ODE・相平面・非線形カオス・RK4数値解法・偏微分方程式（熱・波動）までを、数式と動く実験室で学べるオープン学習サイト
           </p>
         </div>
 
@@ -877,7 +877,7 @@
             </div>
           </div>
           <p class="visitor-note">
-            同一ブラウザからのアクセスは1日1回まで全体カウントに加算されます（Abacus API によるリアルタイム集計）。
+            同一ブラウザからのアクセスは1日1回まで全体カウントに加算（Abacus API によるリアルタイム集計）
           </p>
         </div>
       </div>
