@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>微分方程式アトラス — 1階ODEからカオス・PDEまで12章で学ぶ</title>
-  <meta name="description" content="方向場・変数分離・積分因子から2階線形振動と共振、ラプラス変換、相平面とトレース-行列式図、ローレンツカオス、RK4、熱・波動方程式までを全12章で解説。5つの動く実験室、20問のクイズ、48語の用語辞典付き" />
+  <title>微分方程式アトラス — 1階ODEからカオス・PDEまで12章・24本の解説動画で学ぶ</title>
+  <meta name="description" content="方向場・変数分離・積分因子から2階線形振動と共振、ラプラス変換、相平面とトレース-行列式図、ローレンツカオス、RK4、熱・波動方程式までを全12章と24本のオリジナル解説動画で可視化。5つの動く実験室、20問のクイズ、48語の用語辞典付き" />
   <link rel="canonical" href="https://pg-darksan.github.io/differential-equations/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="微分方程式アトラス — 1階ODEからカオス・PDEまで12章で学ぶ" />
-  <meta property="og:description" content="方向場・変数分離・積分因子から2階線形振動と共振、ラプラス変換、相平面とトレース-行列式図、ローレンツカオス、RK4、熱・波動方程式までを全12章で解説。5つの動く実験室、20問のクイズ、48語の用語辞典付き" />
+  <meta property="og:title" content="微分方程式アトラス — 1階ODEからカオス・PDEまで12章・24本の解説動画で学ぶ" />
+  <meta property="og:description" content="方向場・変数分離・積分因子から2階線形振動と共振、ラプラス変換、相平面とトレース-行列式図、ローレンツカオス、RK4、熱・波動方程式までを全12章と24本のオリジナル解説動画で可視化。5つの動く実験室、20問のクイズ、48語の用語辞典付き" />
   <meta property="og:url" content="https://pg-darksan.github.io/differential-equations/" />
   <meta property="og:site_name" content="微分方程式アトラス" />
   <meta property="og:locale" content="ja_JP" />
@@ -25,7 +25,7 @@
         "name": "微分方程式アトラス",
         "alternateName": "Differential Equations Atlas",
         "url": "https://pg-darksan.github.io/differential-equations/",
-        "description": "常微分方程式から偏微分方程式までを全12章の解説と動く実験室で学ぶ学習サイト",
+        "description": "常微分方程式から偏微分方程式までを全12章・24本の数式アニメーション解説動画と動く実験室で学ぶ学習サイト",
         "inLanguage": "ja"
       },
       {
@@ -36,7 +36,7 @@
         "operatingSystem": "Web",
         "isAccessibleForFree": true,
         "inLanguage": "ja",
-        "description": "方向場と数値解法の比較、減衰・強制振動、相平面、ローレンツ・アトラクター、熱・波動方程式を動かして試せる5つの実験室"
+        "description": "方向場と数値解法の比較、減衰・強制振動、相平面、ローレンツ・アトラクター、熱・波動方程式を動かして試せる5つの実験室と24本の解説動画"
       }
     ]
   }
@@ -81,8 +81,9 @@
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="メインナビゲーション">
-        <a class="nav-link" href="#curriculum">全12章カリキュラム</a>
+        <a class="nav-link" href="#curriculum">全12章</a>
         <a class="nav-link" href="#labs">動く実験室</a>
+        <a class="nav-link" href="#videos">解説動画 (24)</a>
         <a class="nav-link" href="#reference">解法・変換表</a>
         <a class="nav-link" href="#quiz-glossary">クイズ・辞典</a>
       </nav>
@@ -143,11 +144,12 @@
           <p class="hero-kicker">COMPREHENSIVE DIFFERENTIAL EQUATIONS ATLAS</p>
           <h1 class="hero-title"><span class="hero-title-site">微分方程式アトラス</span>変化の法則から、<br />未来の軌道を描く。</h1>
           <p class="hero-lead">
-            方向場の幾何学的直感と変数分離・積分因子から、2階線形振動と共振・ラプラス変換・連立ODEとトレース-行列式図・リミットサイクルとローレンツカオス・4次ルンゲ-クッタ法（RK4）、そして熱方程式・波動方程式の偏微分方程式（PDE）まで。数式と動く実験室で体系化
+            方向場の幾何学的直感と変数分離・積分因子から、2階線形振動と共振・ラプラス変換・連立ODEとトレース-行列式図・リミットサイクルとローレンツカオス・4次ルンゲ-クッタ法（RK4）、そして熱方程式・波動方程式の偏微分方程式（PDE）まで。数式・24本の解説動画・動く実験室で体系化
           </p>
           <div class="hero-cta-row">
             <a class="btn btn-primary" href="#curriculum">第1章から体系的に学ぶ</a>
-            <a class="btn btn-secondary" href="#labs">動く実験室を触ってみる</a>
+            <a class="btn btn-secondary" href="#videos">解説動画 (24本) を観る</a>
+            <a class="btn btn-ghost" href="#labs">動く実験室へ</a>
           </div>
           <div class="hero-metrics">
             <div class="hero-metric">
@@ -155,16 +157,16 @@
               <span class="hero-metric-label">1階ODE〜カオス・PDE</span>
             </div>
             <div class="hero-metric">
+              <span class="hero-metric-num">24本</span>
+              <span class="hero-metric-label">数式アニメーション動画</span>
+            </div>
+            <div class="hero-metric">
               <span class="hero-metric-num">5ラボ</span>
               <span class="hero-metric-label">リアルタイム数値実験室</span>
             </div>
             <div class="hero-metric">
-              <span class="hero-metric-num">20問</span>
-              <span class="hero-metric-label">解説付き実戦演習クイズ</span>
-            </div>
-            <div class="hero-metric">
-              <span class="hero-metric-num">48語</span>
-              <span class="hero-metric-label">検索できる公式・用語辞典</span>
+              <span class="hero-metric-num">20問 · 48語</span>
+              <span class="hero-metric-label">演習クイズ＆公式辞典</span>
             </div>
           </div>
         </div>
@@ -696,8 +698,81 @@
       </div>
     </section>
 
-    <!-- Section 3: Reference Maps (ODE Diagnostic Table, Laplace Table, Classic Pitfalls) -->
-    <section class="section" id="reference">
+    <!-- Section 3: 24-Video Animated Explainers Theater & Gallery -->
+    <section class="section" id="videos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">ANIMATED VIDEO LIBRARY · 24 VIDEOS</p>
+            <h2 class="section-title">解説動画シアター（全24本）</h2>
+            <p class="section-sub">
+              全12章の理論解説・5つの実験室デモ・典型的な落とし穴・分岐や2次元ラプラス方程式・フーリエ合成までを、数式と動くグラフで短時間につかむオリジナルHD動画集（各動画末尾に HisatorNotebook PR あり）
+            </p>
+          </div>
+        </div>
+
+        <!-- Featured Cinema Player -->
+        <div class="video-theater" id="video-theater">
+          <div class="video-player-frame">
+            <video
+              id="featured-video-player"
+              controls
+              playsinline
+              preload="metadata"
+              poster="./videos/posters/00-atlas-overview.webp"
+            >
+              <source src="./videos/00-atlas-overview.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          <div class="video-theater-aside">
+            <div>
+              <div class="video-theater-badges">
+                <span class="reader-badge" id="theater-video-badge">OVERVIEW</span>
+                <span class="reader-badge reader-badge-stage" id="theater-video-cat">総覧</span>
+                <span class="reader-badge reader-badge-stage mono" id="theater-video-duration">0:16</span>
+              </div>
+              <h3 class="video-theater-title" id="theater-video-title">微分方程式アトラス 総覧：変化の法則から未来を描く</h3>
+              <p class="video-theater-desc" id="theater-video-desc">
+                方向場・強制共振・ローレンツカオス・熱と波動PDEの4大テーマを一望するオープニング動画。
+              </p>
+            </div>
+
+            <div class="video-theater-controls">
+              <div class="video-nav-row">
+                <button type="button" class="btn btn-secondary btn-sm" id="theater-prev-btn">← 前の動画</button>
+                <button type="button" class="btn btn-primary btn-sm" id="theater-next-btn">次の動画 →</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="theater-jump-btn" hidden>関連ページへ</button>
+              </div>
+              <label class="check-label" style="font-size:0.82rem;">
+                <input type="checkbox" id="theater-autonext" checked />
+                再生終了後に次の動画を自動再生
+              </label>
+              <p class="video-theater-note">
+                各動画の末尾に <a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook (PR) ↗</a> の案内を収録しています。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter & 24-Video Grid -->
+        <div class="video-gallery-toolbar">
+          <div class="preset-row" role="group" aria-label="動画カテゴリ絞り込み">
+            <button type="button" class="preset-pill is-active" data-video-cat="all">すべて (24)</button>
+            <button type="button" class="preset-pill" data-video-cat="総覧">総覧 (1)</button>
+            <button type="button" class="preset-pill" data-video-cat="全12章解説">全12章解説 (12)</button>
+            <button type="button" class="preset-pill" data-video-cat="実験室デモ">実験室デモ (5)</button>
+            <button type="button" class="preset-pill" data-video-cat="落とし穴・応用">落とし穴・応用 (6)</button>
+          </div>
+          <span class="mono" id="video-gallery-count" style="font-size:0.8rem;color:var(--text-muted);">24 / 24 本</span>
+        </div>
+
+        <div class="video-gallery-grid" id="video-gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Reference Maps (ODE Diagnostic Table, Laplace Table, Classic Pitfalls) -->
+    <section class="section section-alt" id="reference">
       <div class="container">
         <div class="section-head">
           <div>
@@ -755,14 +830,15 @@
 
         <!-- 3c. Classic Pitfalls -->
         <div style="margin-top:32px;">
-          <h3 class="ref-card-title" style="margin-bottom:16px;">試験・研究で頻発する 6つの典型的な落とし穴</h3>
+          <h3 class="ref-card-title" style="margin-bottom:16px;">試験・研究で頻発する 6つの典型的な落とし穴（動画付き）</h3>
+          <div class="pitfall-videos-grid" id="pitfall-videos-grid"></div>
           <div class="pitfalls-grid" id="pitfalls-grid"></div>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: Practice Quiz (20Q) & Searchable Glossary (48 Terms) -->
-    <section class="section section-alt" id="quiz-glossary">
+    <!-- Section 5: Practice Quiz (20Q) & Searchable Glossary (48 Terms) -->
+    <section class="section" id="quiz-glossary">
       <div class="container">
         <div class="section-head">
           <div>
@@ -864,7 +940,7 @@
             </span>
           </a>
           <p>
-            1階ODE・変数分離・積分因子・2階線形振動と共振・ラプラス変換・連立ODE・相平面・非線形カオス・RK4数値解法・偏微分方程式（熱・波動）までを、数式と動く実験室で学べるオープン学習サイト
+            1階ODE・変数分離・積分因子・2階線形振動と共振・ラプラス変換・連立ODE・相平面・非線形カオス・RK4数値解法・偏微分方程式（熱・波動）までを、数式・24本の解説動画・動く実験室で学べるオープン学習サイト
           </p>
         </div>
 
@@ -873,6 +949,7 @@
           <ul class="footer-links">
             <li><a href="#curriculum">全12章カリキュラム</a></li>
             <li><a href="#labs">動く実験室 (5ラボ)</a></li>
+            <li><a href="#videos">解説動画シアター (24本)</a></li>
             <li><a href="#reference">型と解法診断チャート</a></li>
             <li><a href="#reference">ラプラス変換早見表</a></li>
             <li><a href="#quiz-glossary">実戦演習クイズ 20問</a></li>
