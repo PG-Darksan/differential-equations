@@ -908,6 +908,10 @@ button {
   gap: 26px;
 }
 
+.reader-grid > * {
+  min-width: 0;
+}
+
 .reader-block {
   margin-bottom: 22px;
 }
@@ -2091,6 +2095,362 @@ input[type="range"] {
 }
 
 /* ==========================================================================
+   Video Cinema, 24-Video Gallery & Embedded Chapter / Lab / Pitfall Videos
+   ========================================================================== */
+
+.video-player-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #0b1117;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.video-player-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0b1117;
+}
+
+/* Chapter Reader Embedded Video Banner */
+.chapter-video-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 22px;
+  align-items: center;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.chapter-video-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chapter-video-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+}
+
+.chapter-video-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.chapter-video-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.chapter-video-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* Lab Panel Embedded Demo Video */
+.lab-video-strip {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.lab-video-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lab-video-meta h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.lab-video-meta p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* Featured Cinema Theater (#videos) */
+.video-theater {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+  gap: 24px;
+  align-items: stretch;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 24px;
+}
+
+.video-theater-aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.video-theater-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.video-theater-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.8vw, 1.42rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.video-theater-desc {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+}
+
+.video-theater-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.video-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.video-theater-note {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.video-theater-note a {
+  font-weight: 600;
+}
+
+/* Video Gallery Filter Bar & 3-Col Thumbnail Grid */
+.video-gallery-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.video-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.video-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.video-card.is-active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-soft-strong), var(--shadow-md);
+}
+
+.video-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0b1117;
+  overflow: hidden;
+}
+
+.video-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.video-card:hover .video-thumb-wrap img {
+  transform: scale(1.03);
+}
+
+.video-thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 17, 23, 0.14) 0%, rgba(11, 17, 23, 0.42) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition);
+}
+
+.video-card:hover .video-thumb-overlay {
+  background: linear-gradient(180deg, rgba(11, 17, 23, 0.08) 0%, rgba(11, 17, 23, 0.30) 100%);
+}
+
+.video-play-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 107, 110, 0.88);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: transform var(--transition), background var(--transition);
+}
+
+.video-card:hover .video-play-circle {
+  transform: scale(1.08);
+  background: var(--primary);
+}
+
+.video-thumb-badge {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: rgba(11, 17, 23, 0.82);
+  color: #34c9c3;
+  border: 1px solid rgba(52, 201, 195, 0.4);
+}
+
+.video-thumb-duration {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(11, 17, 23, 0.84);
+  color: #eef2f5;
+}
+
+.video-card-body {
+  padding: 13px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.video-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--text);
+}
+
+.video-card-desc {
+  margin: 0;
+  font-size: 0.79rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* Pitfall Inline Videos (Section 4) */
+.pitfall-videos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.pitfall-video-card {
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pitfall-video-card h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.pitfall-video-card p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 
@@ -2104,8 +2464,15 @@ input[type="range"] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .lab-grid {
+  .lab-grid,
+  .video-theater,
+  .chapter-video-strip,
+  .lab-video-strip {
     grid-template-columns: 1fr;
+  }
+
+  .video-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .sponsor-banner {
@@ -2159,13 +2526,15 @@ input[type="range"] {
   .reader-grid,
   .laplace-grid,
   .pitfalls-grid,
+  .pitfall-videos-grid,
   .glossary-grid,
   .quiz-options {
     grid-template-columns: 1fr;
   }
 
-  .chapter-reader {
-    padding: 22px 20px;
+  .chapter-reader,
+  .video-theater {
+    padding: 20px 18px;
   }
 
   .sponsor-compact {
@@ -2187,7 +2556,8 @@ input[type="range"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .chapter-grid {
+  .chapter-grid,
+  .video-gallery-grid {
     grid-template-columns: 1fr;
   }
 

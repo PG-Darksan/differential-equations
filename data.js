@@ -876,12 +876,289 @@
     { term: "CFL条件", en: "Courant–Friedrichs–Lewy Condition", cat: "数値・PDE", def: "双曲型PDEの陽的差分法が数値的に安定であるための必要条件。1ステップで波が1格子を超えて進まないこと", formula: "$r = c\\Delta t / \\Delta x \\le 1$" }
   ];
 
+  const VIDEOS = [
+    {
+      id: "00-atlas-overview",
+      cat: "総覧",
+      badge: "OVERVIEW",
+      title: "微分方程式アトラス 総覧：変化の法則から未来を描く",
+      desc: "方向場・強制共振・ローレンツカオス・熱と波動PDEの4大テーマを一望するオープニング動画。",
+      duration: "0:16",
+      src: "./videos/00-atlas-overview.mp4",
+      poster: "./videos/posters/00-atlas-overview.webp"
+    },
+    {
+      id: "ch01-slope-field",
+      cat: "全12章解説",
+      badge: "CH.01",
+      chapterId: "ch1",
+      labTarget: "lab-slope",
+      title: "第1章：方向場と解の一意性・ピカール–リンデレーフ",
+      desc: "y'=x-y の方向場と一意な解曲線族、そして y'=3y^(2/3) で原点から解が分岐する非一意性の反例を対比。",
+      duration: "0:16",
+      src: "./videos/ch01-slope-field.mp4",
+      poster: "./videos/posters/ch01-slope-field.webp"
+    },
+    {
+      id: "ch02-separable-logistic",
+      cat: "全12章解説",
+      badge: "CH.02",
+      chapterId: "ch2",
+      labTarget: "lab-slope",
+      title: "第2章：変数分離形とロジスティック成長曲線",
+      desc: "マルサス指数爆発とロジスティック S 字成長の対比、変曲点 y=K/2 と相直線による安定平衡解析。",
+      duration: "0:16",
+      src: "./videos/ch02-separable-logistic.mp4",
+      poster: "./videos/posters/ch02-separable-logistic.webp"
+    },
+    {
+      id: "ch03-integrating-factor",
+      cat: "全12章解説",
+      badge: "CH.03",
+      chapterId: "ch3",
+      labTarget: "lab-slope",
+      title: "第3章：1階線形方程式・積分因子と RL 回路過渡応答",
+      desc: "積分因子 μ(x) が左辺を積の微分 (μy)' に折りたたむ手順と、RL回路の時定数 τ=L/R ごとの応答曲線。",
+      duration: "0:16",
+      src: "./videos/ch03-integrating-factor.mp4",
+      poster: "./videos/posters/ch03-integrating-factor.webp"
+    },
+    {
+      id: "ch04-damped-oscillation",
+      cat: "全12章解説",
+      badge: "CH.04",
+      chapterId: "ch4",
+      labTarget: "lab-osc",
+      title: "第4章：2階同次線形と減衰振動の 3 分類",
+      desc: "減衰比 ζ を連続変化させ、複素平面上の特性根 λ₁, λ₂ の移動と不足・臨界・過減衰の波形変化を同時追跡。",
+      duration: "0:16",
+      src: "./videos/ch04-damped-oscillation.mp4",
+      poster: "./videos/posters/ch04-damped-oscillation.webp"
+    },
+    {
+      id: "ch05-resonance-beats",
+      cat: "全12章解説",
+      badge: "CH.05",
+      chapterId: "ch5",
+      labTarget: "lab-osc",
+      title: "第5章：強制振動・うなり（Beats）・共振現象",
+      desc: "共振曲線 A(ω) を ω→ω₀ へ掃引し、うなり・減衰強制共振・無減衰の純粋共振 t sin(ω₀t) の発散を比較。",
+      duration: "0:16",
+      src: "./videos/ch05-resonance-beats.mp4",
+      poster: "./videos/posters/ch05-resonance-beats.webp"
+    },
+    {
+      id: "ch06-laplace-impulse",
+      cat: "全12章解説",
+      badge: "CH.06",
+      chapterId: "ch6",
+      labTarget: "lab-osc",
+      title: "第6章：ラプラス変換・伝達関数の極とインパルス応答",
+      desc: "s 平面の極の位置による安定性判定と、時刻 t=π のディラック・デルタ衝撃 δ(t-π) による振動起動。",
+      duration: "0:16",
+      src: "./videos/ch06-laplace-impulse.mp4",
+      poster: "./videos/posters/ch06-laplace-impulse.webp"
+    },
+    {
+      id: "ch07-matrix-exponential",
+      cat: "全12章解説",
+      badge: "CH.07",
+      chapterId: "ch7",
+      labTarget: "lab-phase",
+      title: "第7章：連立線形 ODE と行列指数関数 e^(At)",
+      desc: "単位円と格子が行列指数関数 e^(At) によって固有ベクトル方向へ独立伸縮する幾何学的変形。",
+      duration: "0:16",
+      src: "./videos/ch07-matrix-exponential.mp4",
+      poster: "./videos/posters/ch07-matrix-exponential.webp"
+    },
+    {
+      id: "ch08-trace-det-plane",
+      cat: "全12章解説",
+      badge: "CH.08",
+      chapterId: "ch8",
+      labTarget: "lab-phase",
+      title: "第8章：相平面解析とトレース-行列式図 (τ–Δ Plane)",
+      desc: "τ–Δ 平面を横断しながら、鞍点・安定節点・縮退節点・安定渦状点・渦心点・不安定渦状点へ連続変形。",
+      duration: "0:16",
+      src: "./videos/ch08-trace-det-plane.mp4",
+      poster: "./videos/posters/ch08-trace-det-plane.webp"
+    },
+    {
+      id: "ch09-nonlinear-chaos",
+      cat: "全12章解説",
+      badge: "CH.09",
+      chapterId: "ch9",
+      labTarget: "lab-lorenz",
+      title: "第9章：非線形力学系・リミットサイクルとカオス",
+      desc: "ファン・デル・ポール振動子の安定リミットサイクルと、3次元ローレンツ・ストレンジアトラクターの対比。",
+      duration: "0:16",
+      src: "./videos/ch09-nonlinear-chaos.mp4",
+      poster: "./videos/posters/ch09-nonlinear-chaos.webp"
+    },
+    {
+      id: "ch10-numerical-rk4",
+      cat: "全12章解説",
+      badge: "CH.10",
+      chapterId: "ch10",
+      labTarget: "lab-slope",
+      title: "第10章：数値解法 — Euler・Heun・RK4 精度比較",
+      desc: "y'=y-x²+1 に対しオイラー法・ホイン法・4次ルンゲ-クッタ法（RK4）を比較し、刻み幅縮小で誤差が 1/16 になる様子を可視化。",
+      duration: "0:16",
+      src: "./videos/ch10-numerical-rk4.mp4",
+      poster: "./videos/posters/ch10-numerical-rk4.webp"
+    },
+    {
+      id: "ch11-series-sturm-liouville",
+      cat: "全12章解説",
+      badge: "CH.11",
+      chapterId: "ch11",
+      labTarget: "lab-pde",
+      title: "第11章：べき級数解・特殊関数とスツルム–リウヴィル理論",
+      desc: "ベッセル関数 J₀(x) へのべき級数部分和の収束と、境界値問題の直交固有関数 sin(nπx/L) の振動モード。",
+      duration: "0:16",
+      src: "./videos/ch11-series-sturm-liouville.mp4",
+      poster: "./videos/posters/ch11-series-sturm-liouville.webp"
+    },
+    {
+      id: "ch12-pde-heat-wave",
+      cat: "全12章解説",
+      badge: "CH.12",
+      chapterId: "ch12",
+      labTarget: "lab-pde",
+      title: "第12章：偏微分方程式 — 熱方程式 vs 波動方程式",
+      desc: "同一の矩形パルスから出発し、熱方程式の不可逆な平滑化と波動方程式の左右分裂・反転反射を並べて比較。",
+      duration: "0:16",
+      src: "./videos/ch12-pde-heat-wave.mp4",
+      poster: "./videos/posters/ch12-pde-heat-wave.webp"
+    },
+    {
+      id: "lab01-convergence-order",
+      cat: "実験室デモ",
+      badge: "LAB 1",
+      labTarget: "lab-slope",
+      title: "Lab 1 解説：刻み幅 h と誤差次数 O(h), O(h²), O(h⁴)",
+      desc: "刻み幅 h を連続的に縮小しながら、両対数グラフ log|誤差| vs log(h) に現れる傾き 1・2・4 を確認。",
+      duration: "0:16",
+      src: "./videos/lab01-convergence-order.mp4",
+      poster: "./videos/posters/lab01-convergence-order.webp"
+    },
+    {
+      id: "lab02-spring-mass-damper",
+      cat: "実験室デモ",
+      badge: "LAB 2",
+      labTarget: "lab-osc",
+      title: "Lab 2 解説：ばね質量ダンパー機械モデルと相空間",
+      desc: "ばね・ダンパー・外力矢印の物理アニメーション、時間波形 x(t)、相空間 (x, x') 軌道のリアルタイム連動。",
+      duration: "0:16",
+      src: "./videos/lab02-spring-mass-damper.mp4",
+      poster: "./videos/posters/lab02-spring-mass-damper.webp"
+    },
+    {
+      id: "lab03-nonlinear-portraits",
+      cat: "実験室デモ",
+      badge: "LAB 3",
+      labTarget: "lab-phase",
+      title: "Lab 3 解説：4大非線形力学系の相平面コレクション",
+      desc: "減衰単振り子・ファン・デル・ポール・ロトカ–ヴォルテラ・ダフィング二重力井戸の4相平面を同時描画。",
+      duration: "0:16",
+      src: "./videos/lab03-nonlinear-portraits.mp4",
+      poster: "./videos/posters/lab03-nonlinear-portraits.webp"
+    },
+    {
+      id: "lab04-lorenz-butterfly",
+      cat: "実験室デモ",
+      badge: "LAB 4",
+      labTarget: "lab-lorenz",
+      title: "Lab 4 解説：ローレンツ・バタフライ効果とリアプノフ指数",
+      desc: "初期値差 10⁻⁴ の双子軌道が指数的に分離していく3D回転映像と、対数距離グラフに現れるリアプノフ傾き。",
+      duration: "0:16",
+      src: "./videos/lab04-lorenz-butterfly.mp4",
+      poster: "./videos/posters/lab04-lorenz-butterfly.webp"
+    },
+    {
+      id: "lab05-pde-fourier-spectrum",
+      cat: "実験室デモ",
+      badge: "LAB 5",
+      labTarget: "lab-pde",
+      title: "Lab 5 解説：熱・波動 PDE とフーリエスペクトル解析",
+      desc: "三角波のはじき分布に対する10モードのフーリエ振幅 |bₙ(t)| が、熱では高周波から消え、波では保存される様子。",
+      duration: "0:16",
+      src: "./videos/lab05-pde-fourier-spectrum.mp4",
+      poster: "./videos/posters/lab05-pde-fourier-spectrum.webp"
+    },
+    {
+      id: "ref01-pitfall-singular-linear",
+      cat: "落とし穴・応用",
+      badge: "PITFALL 01–02",
+      title: "落とし穴動画①：特異解の消失と非線形の重ね合わせ破綻",
+      desc: "y'=y² の一般解 y=-1/(x+C) に含まれない特異解 y≡0 と、2y₁ が方向場を横切って解にならない反例を視覚化。",
+      duration: "0:16",
+      src: "./videos/ref01-pitfall-singular-linear.mp4",
+      poster: "./videos/posters/ref01-pitfall-singular-linear.webp"
+    },
+    {
+      id: "ref02-pitfall-stability-cfl",
+      cat: "落とし穴・応用",
+      badge: "PITFALL 06 & CFL",
+      title: "落とし穴動画②：陽的オイラー発散と CFL 条件破綻",
+      desc: "安定限界 h > 2/λ を超えた陽的オイラー法の振動発散と、CFL条件 r > 1 を破った波動差分の格子爆発を比較。",
+      duration: "0:16",
+      src: "./videos/ref02-pitfall-stability-cfl.mp4",
+      poster: "./videos/posters/ref02-pitfall-stability-cfl.webp"
+    },
+    {
+      id: "extra01-lotka-volterra",
+      cat: "落とし穴・応用",
+      badge: "MODEL · ECOLOGY",
+      labTarget: "lab-phase",
+      title: "応用モデル：ロトカ–ヴォルテラ捕食–被食サイクル",
+      desc: "被食者 x(t) と捕食者 y(t) の 1/4 周期位相ズレ振動と、相平面上の反時計回り保存閉軌道を同期解説。",
+      duration: "0:16",
+      src: "./videos/extra01-lotka-volterra.mp4",
+      poster: "./videos/posters/extra01-lotka-volterra.webp"
+    },
+    {
+      id: "extra02-bifurcation-diagram",
+      cat: "落とし穴・応用",
+      badge: "BIFURCATION",
+      chapterId: "ch9",
+      title: "分岐理論：ピッチフォーク分岐とダフィング二重力井戸",
+      desc: "制御パラメータ μ が 0 を超える瞬間にポテンシャル井戸が2つに割れ、安定平衡点が分岐するダイナミクス。",
+      duration: "0:16",
+      src: "./videos/extra02-bifurcation-diagram.mp4",
+      poster: "./videos/posters/extra02-bifurcation-diagram.webp"
+    },
+    {
+      id: "extra03-laplace-2d-field",
+      cat: "落とし穴・応用",
+      badge: "ELLIPTIC PDE",
+      chapterId: "ch12",
+      title: "2次元ラプラス方程式 ∇²u = 0 の緩和と等電位・流線",
+      desc: "境界温度から内部が周囲4点の平均へ緩和していくヒートマップ、勾配流線、中央断面の調和収束を可視化。",
+      duration: "0:16",
+      src: "./videos/extra03-laplace-2d-field.mp4",
+      poster: "./videos/posters/extra03-laplace-2d-field.webp"
+    },
+    {
+      id: "extra04-fourier-synthesis",
+      cat: "落とし穴・応用",
+      badge: "FOURIER",
+      chapterId: "ch12",
+      title: "フーリエ級数合成・回転エピサイクルとギブズ現象",
+      desc: "奇数高調波を N=1 から 25 項へ足し合わせる回転エピサイクルと、不連続点に残る約 9% のギブズ現象。",
+      duration: "0:16",
+      src: "./videos/extra04-fourier-synthesis.mp4",
+      poster: "./videos/posters/extra04-fourier-synthesis.webp"
+    }
+  ];
+
   global.DE_DATA = {
     CHAPTERS,
     METHODS,
     LAPLACE_TABLE,
     PITFALLS,
     QUIZ,
-    GLOSSARY
+    GLOSSARY,
+    VIDEOS
   };
 })(window);
