@@ -2,7 +2,7 @@
 
 1階常微分方程式の方向場・変数分離・積分因子から、2階線形振動と共振・ラプラス変換・連立ODEとトレース-行列式図・非線形カオス（ローレンツ系）・数値解法（RK4）・偏微分方程式（熱方程式・波動方程式）までを、数式と動く実験室で体系的に学べる静的Web学習サイトです。
 
-- **公開URL（GitHub Pages）**: https://pg-darksan.github.io/differential-equations/
+- **公開URL（GitHub Pages）**: https://differential-equations.hisator-notebook.com/
 - **構成**: ビルド不要の純粋 HTML / CSS / JavaScript + KaTeX
 
 ## 主なコンテンツ
